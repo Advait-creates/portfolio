@@ -33,6 +33,22 @@ export function Experience() {
                     </li>
                   ))}
                 </ul>
+                {role.links && role.links.length > 0 ? (
+                  <ul className="mt-4 flex flex-wrap gap-2">
+                    {role.links.map((link) => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          className="inline-flex border border-line px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors hover:border-foreground"
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          {link.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             </li>
           ))}
