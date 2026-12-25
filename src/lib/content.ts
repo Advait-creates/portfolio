@@ -56,6 +56,31 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "quantlab",
+    name: "QuantLab",
+    summary:
+      "An interactive quantitative strategy backtester. Signals computed on bar t close fill at bar t+1 open, with slippage and commissions. Walk-forward splits report in-sample and out-of-sample results. Four strategies run on real 2018–2026 daily ETF bars for SPY, QQQ, IWM, TLT, GLD, XLK, XLF, and XLE, or on a custom CSV: volatility-targeted trend following, mean reversion, pairs trading, and adaptive risk parity.",
+    categories: ["data", "fullstack"],
+    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    links: [
+      { label: "Live site", href: "https://quantlab-gilt.vercel.app" },
+      { label: "GitHub", href: "https://github.com/Advait-creates/QuantLab" },
+    ],
+    highlights: [
+      "A signal computed from bar t close fills at bar t+1 open. Buys fill at open plus slippage; sells fill at open minus slippage. Commission is charged on traded notional.",
+      "Four strategies: dual-SMA trend with engine-level volatility targeting, z-score mean reversion, pairs trading with a rolling OLS hedge ratio, and inverse-volatility risk parity across SPY, TLT, and GLD.",
+      "Walk-forward split defaults to 70% in-sample and 30% out-of-sample. Metrics are reported for the full period, in-sample, and out-of-sample against SPY buy-and-hold.",
+      "Upload a date,open,high,low,close,volume CSV, or export the trade log.",
+    ],
+    notes: [
+      "Bundled daily OHLCV covers SPY, QQQ, IWM, TLT, GLD, XLK, XLF, and XLE from 2018-01-02 through 2026-12-24. The live site labels the snapshot as Yahoo Finance history.",
+      "Volatility targeting scales gross exposure by target volatility divided by realized volatility, capped by max leverage and max position size. A drawdown circuit breaker flattens the book once peak-to-trough loss reaches the configured threshold.",
+      "A 2D out-of-sample Sharpe heatmap shows whether a parameter choice sits in a stable region or a fragile peak.",
+      "Backtests run in the browser. No API keys and no database are required. CI runs lint, typecheck, Vitest, and the production build on Node.js 22.",
+      "Historical simulation for quantitative research and education only; not financial advice.",
+    ],
+  },
+  {
     id: "bear-swap",
     name: "bear-swap",
     summary:
