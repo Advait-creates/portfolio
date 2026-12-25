@@ -8,15 +8,32 @@ export const site = {
   github: "https://github.com/Advait-creates",
   linkedin: "https://www.linkedin.com/in/advait-sharma-41a609407",
   intro:
-    "I study Data Science and Economics at UC Berkeley and build evaluation systems, quantitative tools, and full-stack applications.",
+    "I study Data Science and Economics at UC Berkeley, intern at WYATT on AI agent evaluation and red teaming, and co-founded QuantumSites for Los Angeles small businesses.",
 } as const;
 
 export const navItems = [
+  { href: "#about", label: "About" },
   { href: "#projects", label: "Projects" },
   { href: "#experience", label: "Experience" },
   { href: "#education", label: "Education" },
   { href: "#contact", label: "Contact" },
 ] as const;
+
+export const about = {
+  paragraphs: [
+    "I study Data Science and Economics at UC Berkeley, expected May 2029, with sophomore standing by credits. I split my time between Los Angeles and Berkeley.",
+    "I intern at WYATT, a UC Berkeley SkyDeck AI security startup, working across agent evaluations, red teaming, and models. The work is about how tool-calling agents fail, how those failures become checks, and how smaller models compare with frontier systems.",
+    "I co-founded QuantumSites to build fast custom websites for Los Angeles small businesses. I talk with owners, ship a site that fits the storefront, and keep it running.",
+    "Before that I was an LA Metro Transportation Career Academy Program (TCAP) intern in summer 2025, and a research intern at UC Santa Cruz's AI Explainability and Accountability Lab from September 2024 to July 2025, writing CARLA autonomous-vehicle simulations in Python.",
+  ],
+  links: [
+    { label: "WYATT", href: "https://wyattagents.xyz" },
+    {
+      label: "QuantumSites Showcase",
+      href: "https://quantumsites-showcase.vercel.app",
+    },
+  ],
+} as const;
 
 export type ProjectCategory = "systems" | "fullstack" | "data";
 
@@ -57,6 +74,33 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+  {
+    id: "quantumsites-showcase",
+    name: "QuantumSites Showcase",
+    tagline: "LA Local Business Websites",
+    summary:
+      "A multi-site Next.js showcase of 50 custom local business websites for Los Angeles storefronts, plus previous client work.",
+    categories: ["fullstack"],
+    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Vercel"],
+    dates: "October 2024 – Present",
+    links: [
+      { label: "Live site", href: "https://quantumsites-showcase.vercel.app" },
+      {
+        label: "GitHub",
+        href: "https://github.com/Advait-creates/quantumsites-showcase",
+      },
+    ],
+    highlights: [
+      "Fifty standalone sites for Los Angeles area storefronts that currently have no official website, each built from verified listing details.",
+      "Previous QuantumSites client work, including Hand & Spoon Ice Cream, Racket Swingers, Quickly Boba, and Cardzilla Collectibles.",
+      "Search by name or street, then filter by category or neighborhood, and open each business as its own site.",
+    ],
+    notes: [
+      "The showcase is a Next.js App Router app. The home page lists previous client work and the 50 ready-to-go sites; each business also has a standalone page.",
+      "Inquiry forms on the business sites are demonstrations and do not send messages.",
+      "WessyTrades is left out of the showcase because it is an online community, not a local storefront.",
+    ],
+  },
   {
     id: "quantlab",
     name: "QuantLab",
@@ -254,6 +298,7 @@ export type Role = {
   dates: string;
   location: string;
   bullets: string[];
+  links?: ProjectLink[];
 };
 
 export const roles: Role[] = [
@@ -277,6 +322,12 @@ export const roles: Role[] = [
       "Co-founded a web development studio delivering custom websites for 21 small businesses on Vercel: $2,000+ revenue, 18,000+ combined page views; responsive design systems, SEO metadata, DNS/SSL configuration, and performance optimization.",
       "Managed the full sales cycle: cold-called dozens of local owners and converted free pilot projects into recurring monthly paid contracts.",
       "Built contact forms backed by serverless functions to route client inquiries.",
+    ],
+    links: [
+      {
+        label: "Showcase",
+        href: "https://quantumsites-showcase.vercel.app",
+      },
     ],
   },
   {
