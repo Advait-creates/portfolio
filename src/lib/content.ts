@@ -56,6 +56,36 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "quantlab",
+    name: "QuantLab",
+    summary:
+      "An interactive quantitative strategy research terminal. It backtests four strategies on daily OHLCV, applies next-bar execution with slippage and commissions, and reports walk-forward in-sample and out-of-sample metrics against SPY buy-and-hold. The app is Next.js and TypeScript and runs entirely in the browser.",
+    categories: ["data", "fullstack"],
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Vitest",
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/Advait-creates/alpha-bench" },
+    ],
+    highlights: [
+      "Signals computed on bar t close fill at bar t+1 open, so the engine has no lookahead.",
+      "Four strategies: volatility-targeted dual-SMA trend, z-score mean reversion, pairs trading with a rolling hedge ratio, and SPY/TLT/GLD inverse-volatility risk parity.",
+      "Walk-forward split, friction accounting, volatility targeting, and a drawdown circuit breaker are configurable from the dashboard.",
+      "Users can upload their own date,open,high,low,close,volume CSV and export the trade log.",
+    ],
+    notes: [
+      "Bundled daily bars cover SPY, QQQ, IWM, TLT, GLD, XLK, XLF, and XLE from 2018-01-02 through 2026-12-24. Stooq CSV download was attempted first; the committed snapshot is labeled Yahoo Finance history because Stooq returned a browser-verification challenge.",
+      "If live downloads fail, the fetch script writes a simulated multi-regime series and the UI labels it as simulated, never as real market data.",
+      "Metrics include CAGR, Sharpe, Sortino, Calmar, max drawdown, win rate, profit factor, turnover, friction paid, and alpha/beta versus SPY.",
+      "A 2D out-of-sample Sharpe heatmap shows whether a parameter choice sits in a stable region or a fragile peak.",
+      "CI runs lint, typecheck, Vitest, and the production build on Node.js 22. No API keys or database are required.",
+    ],
+  },
+  {
     id: "bear-swap",
     name: "bear-swap",
     summary:
