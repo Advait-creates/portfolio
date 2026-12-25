@@ -31,4 +31,4 @@ Import this repository in Vercel and keep the default Next.js settings. No extra
 
 ## Content
 
-Project write-ups, dates, and metrics come from the resume and the public project READMEs. PickGrabr is a private repository, so the site names the project without linking to it.
+Dates, experience, education, coursework, featured projects, technical skills, and contact details follow the latest resume. Additional public GitHub projects keep their README write-ups and live or source links. PickGrabr is a private repository, so the site names the project without linking to it. The public site lists email, LinkedIn, and GitHub, and does not publish a phone number.

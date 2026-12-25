@@ -17,6 +17,11 @@ export function SiteFooter() {
           </p>
         </div>
         <ul className="flex flex-col gap-2 text-sm">
+          <li className="text-muted">
+            {site.location}
+            <span className="mx-2 text-line">/</span>
+            {site.schoolLocation}
+          </li>
           <li>
             <a className="hover:underline" href={`mailto:${site.email}`}>
               {site.email}

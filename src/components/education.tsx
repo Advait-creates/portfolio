@@ -19,9 +19,19 @@ export function Education() {
             <p className="mt-3 leading-7">{education.degree}</p>
             <p className="mt-2 text-sm text-muted">{education.expected}</p>
             <p className="mt-1 text-sm text-muted">{education.location}</p>
+            <div className="mt-5 border-t border-line pt-4">
+              <h4 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                Relevant Coursework
+              </h4>
+              <ul className="mt-3 space-y-1.5 text-sm leading-6">
+                {education.coursework.map((course) => (
+                  <li key={course}>{course}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-3">
+          <div className="grid gap-6 sm:grid-cols-2">
             {skillGroups.map((group) => (
               <div key={group.label}>
                 <h3 className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted">

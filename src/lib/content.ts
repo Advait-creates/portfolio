@@ -2,12 +2,13 @@ export const site = {
   name: "Advait Sharma",
   educationLine: "B.A. Data Science & Economics, UC Berkeley",
   expected: "Expected May 2029",
-  location: "Torrance / Berkeley, CA",
-  email: "advait_sharma@berkeley.edu",
+  location: "Los Angeles, CA",
+  schoolLocation: "UC Berkeley, Berkeley, CA",
+  email: "advait.sharma.2008@gmail.com",
   github: "https://github.com/Advait-creates",
   linkedin: "https://www.linkedin.com/in/advait-sharma-41a609407",
   intro:
-    "I study Data Science and Economics at UC Berkeley and build small systems, command-line tools, and full-stack applications.",
+    "I study Data Science and Economics at UC Berkeley and build evaluation systems, quantitative tools, and full-stack applications.",
 } as const;
 
 export const navItems = [
@@ -39,10 +40,11 @@ export type BenchmarkRow = {
 export type Project = {
   id: string;
   name: string;
+  tagline?: string;
   summary: string;
   categories: ProjectCategory[];
   stack: string[];
-  dates?: string;
+  dates: string;
   privateRepo?: boolean;
   links: ProjectLink[];
   highlights: string[];
@@ -58,26 +60,82 @@ export const projects: Project[] = [
   {
     id: "quantlab",
     name: "QuantLab",
+    tagline: "Quantitative Strategy Backtester & Risk Analytics",
     summary:
-      "An interactive quantitative strategy backtester. Signals computed on bar t close fill at bar t+1 open, with slippage and commissions. Walk-forward splits report in-sample and out-of-sample results. Four strategies run on real 2018–2026 daily ETF bars for SPY, QQQ, IWM, TLT, GLD, XLK, XLF, and XLE, or on a custom CSV: volatility-targeted trend following, mean reversion, pairs trading, and adaptive risk parity.",
+      "Interactive quantitative strategy backtester and risk analytics dashboard with next-bar execution, walk-forward validation, and comparisons against SPY.",
     categories: ["data", "fullstack"],
-    stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Vitest"],
+    stack: ["TypeScript", "Next.js", "Tailwind CSS", "Vitest"],
+    dates: "September 2026 – December 2026",
     links: [
       { label: "Live site", href: "https://quantlab-gilt.vercel.app" },
       { label: "GitHub", href: "https://github.com/Advait-creates/QuantLab" },
     ],
     highlights: [
-      "A signal computed from bar t close fills at bar t+1 open. Buys fill at open plus slippage; sells fill at open minus slippage. Commission is charged on traded notional.",
-      "Four strategies: dual-SMA trend with engine-level volatility targeting, z-score mean reversion, pairs trading with a rolling OLS hedge ratio, and inverse-volatility risk parity across SPY, TLT, and GLD.",
-      "Walk-forward split defaults to 70% in-sample and 30% out-of-sample. Metrics are reported for the full period, in-sample, and out-of-sample against SPY buy-and-hold.",
-      "Upload a date,open,high,low,close,volume CSV, or export the trade log.",
+      "Zero-lookahead quantitative backtesting engine in TypeScript with strict next-bar execution, configurable slippage and commission friction modeling, volatility targeting, and max-drawdown circuit breakers across historical ETF OHLCV data and custom CSV uploads.",
+      "Multi-strategy evaluation (dual momentum, mean reversion, statistical arbitrage pairs trading, risk parity) with walk-forward IS/OOS splits, CAGR, Sharpe/Sortino, drawdown analytics vs. SPY.",
+      "Interactive Next.js / Tailwind CSS dashboard with custom SVG visualizations and Vitest unit tests.",
     ],
     notes: [
+      "A signal computed from bar t close fills at bar t+1 open. Buys fill at open plus slippage; sells fill at open minus slippage. Commission is charged on traded notional.",
       "Bundled daily OHLCV covers SPY, QQQ, IWM, TLT, GLD, XLK, XLF, and XLE from 2018-01-02 through 2026-12-24. The live site labels the snapshot as Yahoo Finance history.",
-      "Volatility targeting scales gross exposure by target volatility divided by realized volatility, capped by max leverage and max position size. A drawdown circuit breaker flattens the book once peak-to-trough loss reaches the configured threshold.",
-      "A 2D out-of-sample Sharpe heatmap shows whether a parameter choice sits in a stable region or a fragile peak.",
+      "Walk-forward split defaults to 70% in-sample and 30% out-of-sample. Metrics are reported for the full period, in-sample, and out-of-sample against SPY buy-and-hold.",
       "Backtests run in the browser. No API keys and no database are required. CI runs lint, typecheck, Vitest, and the production build on Node.js 22.",
       "Historical simulation for quantitative research and education only; not financial advice.",
+    ],
+  },
+  {
+    id: "pickgrabr",
+    name: "PickGrabr",
+    tagline: "Cross-Market Odds & Prediction-Market Pricing Analytics",
+    summary:
+      "Cross-market odds and prediction-market pricing analytics across sportsbooks and prediction markets. The repository is private.",
+    categories: ["data", "fullstack"],
+    stack: [
+      "Python",
+      "pandas",
+      "NumPy",
+      "FastAPI",
+      "React",
+      "Next.js",
+      "SQLite",
+      "Redis",
+      "WebSockets",
+    ],
+    dates: "April 2026 – August 2026",
+    privateRepo: true,
+    links: [],
+    highlights: [
+      "Python pipeline polling live sportsbook and prediction-market prices (DraftKings, Kalshi, Polymarket) every 30 min.",
+      "pandas / NumPy pricing engine with entity resolution, de-vigged bookmaker prices, EV vs. cross-market consensus, z-score anomaly detection (>5% moves).",
+      "React/Next.js frontend, FastAPI backend on Vercel with SQLite price-history storage, Redis caching, WebSocket updates.",
+    ],
+    notes: [
+      "The repository is private, so this site names the project without linking to source.",
+    ],
+  },
+  {
+    id: "dungeon-master",
+    name: "Dungeon Master",
+    tagline: "Gamified Study Platform",
+    summary:
+      "Gamified study platform that grew to 400+ accounts, with flashcards, timed study, and RPG-style progression.",
+    categories: ["fullstack"],
+    stack: ["React", "Firebase", "OpenAI API"],
+    dates: "July 2025 – September 2025",
+    links: [
+      { label: "Live site", href: "https://study-app-lilac.vercel.app" },
+      {
+        label: "GitHub",
+        href: "https://github.com/Advait-creates/dungeon-master",
+      },
+    ],
+    highlights: [
+      "Study platform built with React and Firebase (Auth, Firestore, Hosting) that grew to 400+ accounts.",
+      "Flashcards, Pomodoro timers, OpenAI API via Cloud Functions, RPG progression system (leveling, daily streaks, unlock thresholds, profile customization).",
+      "TikTok growth, and recognition from U.S. Rep. Ted Lieu's office (2025).",
+    ],
+    notes: [
+      "The public repository is a fork of Pizzasamrad/study-app. The original commit history is preserved. In November 2026 it was forked to Advait-creates so the work lives in one place.",
     ],
   },
   {
@@ -96,6 +154,7 @@ export const projects: Project[] = [
       "Vitest",
       "Docker",
     ],
+    dates: "December 2026",
     links: [
       { label: "Live site", href: "https://bear-swap.vercel.app" },
       { label: "GitHub", href: "https://github.com/Advait-creates/bear-swap" },
@@ -122,6 +181,7 @@ export const projects: Project[] = [
       "A small crash-safe key-value store in Go. The design follows Bitcask: an append-only log on disk, an in-memory hash index, and compaction when the log gets stale.",
     categories: ["systems"],
     stack: ["Go 1.22", "standard library"],
+    dates: "December 2026",
     links: [
       { label: "GitHub", href: "https://github.com/Advait-creates/flint-kv" },
     ],
@@ -168,6 +228,7 @@ export const projects: Project[] = [
       "A CLI that answers questions like \"What's the latest I can leave to get to campus by 3:10?\" using a public BART GTFS snapshot. It is meant to run fully offline in tests, with no API key.",
     categories: ["systems"],
     stack: ["Python 3.11+", "Typer", "pytest", "ruff"],
+    dates: "December 2026",
     links: [
       { label: "GitHub", href: "https://github.com/Advait-creates/leave-by" },
     ],
@@ -185,69 +246,6 @@ export const projects: Project[] = [
       "Realtime GTFS-RT updates are not included. Official BART logos and the system map are not used.",
     ],
   },
-  {
-    id: "pickgrabr",
-    name: "PickGrabr",
-    summary:
-      "Compares NBA moneyline odds from sportsbooks, Polymarket, and Kalshi and shows which bets look best by expected value. The repository is private.",
-    categories: ["data", "fullstack"],
-    stack: [
-      "Python",
-      "FastAPI",
-      "pandas",
-      "NumPy",
-      "SQLite",
-      "Next.js",
-      "React",
-      "TypeScript",
-    ],
-    dates: "April 2026 – Present",
-    privateRepo: true,
-    links: [],
-    highlights: [
-      "Co-built an end-to-end Python pipeline that ingests live odds via The Odds API (polling every 30 min) and normalizes odds formats (DraftKings, Kalshi, Polymarket) into implied probabilities.",
-      "Built the core analytics in pandas/NumPy, matching equivalent markets across platforms to compare odds and payouts, remove vig, and compute expected value.",
-      "Implemented a line-movement signal storing price history in SQLite and flagging moves greater than 5% within 30 minutes as unusual activity.",
-      "Shipped a live dashboard with a React/Next.js frontend and a FastAPI backend. The resume notes the dashboard was deployed on Vercel; no public URL is listed.",
-    ],
-    notes: [
-      "Verified odds-conversion math against hand-computed test cases.",
-      "Sample mode uses saved data and needs no API key. Live sportsbook odds use ODDS_API_KEY from The Odds API. Polymarket and Kalshi do not need a key.",
-      "README endpoints: GET /games, POST /refresh, GET /games/{id}/history, GET /games/{id}/movement (flagged if it moves more than 5% in 30 minutes).",
-    ],
-  },
-  {
-    id: "dungeon-master",
-    name: "Dungeon Master",
-    summary:
-      "An RPG-style study platform that turns studying into a game: earn XP, level up, keep streaks alive, and unlock profile customizations while you learn. Grew to 400+ registered accounts.",
-    categories: ["fullstack"],
-    stack: [
-      "React",
-      "Firebase",
-      "Tailwind CSS",
-      "React Router",
-      "Recharts",
-    ],
-    dates: "July 2025 – October 2025",
-    links: [
-      { label: "Live site", href: "https://study-app-lilac.vercel.app" },
-      {
-        label: "GitHub",
-        href: "https://github.com/Advait-creates/dungeon-master",
-      },
-    ],
-    highlights: [
-      "Built a full study platform with React and Firebase (Auth, Firestore, Hosting), growing to 400+ registered accounts, combining flashcards, concept explanations generated via the OpenAI API through Cloud Functions, and Pomodoro timers for active recall and timed study.",
-      "Designed the data model and gamification layer — RPG progression with leveling, daily streaks, and customizable profiles.",
-      "Earned recognition from U.S. Rep. Ted Lieu's office (2025) for developing the platform.",
-    ],
-    notes: [
-      "README features include flashcards with multiple study modes, spaced repetition, a Pomodoro timer, brain blurts, study logging and analytics, RPG progression, and unlockable avatars and themes.",
-      "The public repository is a fork of Pizzasamrad/study-app. The original commit history (July–November 2025) is preserved. In November 2026 it was forked to Advait-creates so the work lives in one place.",
-      "The resume describes Firebase Hosting and OpenAI concept explanations through Cloud Functions. The current README describes a Vercel deployment and does not mention the OpenAI API or Cloud Functions.",
-    ],
-  },
 ];
 
 export type Role = {
@@ -260,33 +258,35 @@ export type Role = {
 
 export const roles: Role[] = [
   {
+    title: "AI / ML Engineering Intern",
+    org: "WYATT",
+    dates: "December 2026 – Present",
+    location: "San Francisco, CA / Remote",
+    bullets: [
+      "Engineered adversarial red-team agents in Python (AsyncIO, OpenAI/Anthropic APIs) for the Evals and Red Team, fuzzing tool-calling refund, payment, shopping, and trading agents against prompt-injection and social-engineering exploits and converting bypasses into automated pytest guardrail regression checks.",
+      "Built structured LLM evaluation harnesses (JSON schema validation, deterministic replay) quantifying attack-success-rate and false-positive tradeoffs when WYATT intercepts financial tool calls before execution, publishing reproducible benchmarks to Prime Intellect's Environments Hub.",
+      "Benchmarked small open-weight models (PyTorch, Hugging Face) against frontier LLMs on the Models team across scam-detection precision/recall, p95 latency, and token cost, building NER/regex PII redaction pipelines and synthetic training-data workflows.",
+    ],
+  },
+  {
     title: "Co-Founder",
     org: "QuantumSites",
-    dates: "October 2024 – Present",
+    dates: "October 2024 – October 2026",
     location: "Torrance, CA",
     bullets: [
-      "Self-taught HTML, CSS, and JavaScript; delivered client websites end-to-end for 21 small businesses deployed on Vercel, generating 18,000+ combined page views per Google Analytics.",
-      "Built site backends handling contact forms via serverless functions and ran the full sales cycle: cold-called dozens of owners, converted free pilots into monthly paid contracts that generated $2,000+ cumulative revenue.",
+      "Co-founded a web development studio delivering custom websites for 21 small businesses on Vercel: $2,000+ revenue, 18,000+ combined page views; responsive design systems, SEO metadata, DNS/SSL configuration, and performance optimization.",
+      "Managed the full sales cycle: cold-called dozens of local owners and converted free pilot projects into recurring monthly paid contracts.",
+      "Built contact forms backed by serverless functions to route client inquiries.",
     ],
   },
   {
-    title: "Paid Fellow",
-    org: "Green Careers Pathways",
-    dates: "November 2025 – July 2026",
-    location: "Torrance, CA",
-    bullets: [
-      "Researched and authored a technical career profile on how data scientists support the shift from fossil-fuel to clean transit, translating data pipelines and statistical analysis into accessible language.",
-      "Helped build the program website in WordPress — information architecture, page structure, navigation — and published the finished profiles/resources.",
-    ],
-  },
-  {
-    title: "Paid TCAP Intern",
+    title: "TCAP Intern",
     org: "LA Metro Transportation Career Academy Program",
     dates: "June 2025 – August 2025",
     location: "Los Angeles, CA",
     bullets: [
-      "Collaborated on a redesign of Mariachi Plaza, producing scaled architectural blueprints and 3D models/renders in AutoCAD + SketchUp for housing and underground parking, balancing housing footprint, open plaza space, and parking access.",
-      "Iterated spatial layouts through weekly technical review sessions until the plan converged; final design took 1st place in its project sector.",
+      "Designed scaled architectural blueprints and 3D models in AutoCAD and SketchUp for a Mariachi Plaza redesign with housing and underground parking.",
+      "Iterated the plaza layout through weekly design reviews; the final design took 1st place in its project sector.",
     ],
   },
   {
@@ -295,19 +295,9 @@ export const roles: Role[] = [
     dates: "September 2024 – July 2025",
     location: "Santa Cruz, CA",
     bullets: [
-      "Ran autonomous-vehicle simulation scenarios in CARLA scripted in Python under Prof. Leilani Gilpin, varying traffic, road, and edge-case conditions to stress-test self-driving decision-making.",
-      "Analyzed simulation logs in pandas to log and categorize failure cases where the system's decision-making broke down vs. held up.",
-      "Proposed, designed, and led a study on AI's impact on high schoolers' academic proficiency: collected 350+ responses via Google Forms, cleaned and validated the dataset, ran descriptive statistics and cross-group comparisons, visualized the results in Matplotlib, and modeled response patterns with scikit-learn before publishing the findings as a research paper.",
-    ],
-  },
-  {
-    title: "Regional Officer & Data Manager",
-    org: "Athena EdTech",
-    dates: "August 2024 – May 2025",
-    location: "Torrance, CA",
-    bullets: [
-      "Managed student data in Google Sheets; led monthly sessions on ethical AI use and AI literacy in schools.",
-      "Mentored 20+ students through small-group builds of personalized chatbots on Dialogflow, taking them from initial idea to functional educational apps.",
+      "Scripted autonomous-vehicle simulation scenarios in CARLA and Python under Prof. Leilani Gilpin, varying traffic, road, and edge-case conditions to stress-test self-driving decisions.",
+      "Built a pandas workflow that parses simulation logs and classifies decision failures through automated event tagging, scenario replay, and root-cause clustering.",
+      "Led an independent study on AI's impact on high schoolers: collected 350+ survey responses, visualized results in Matplotlib, and modeled patterns with scikit-learn (logistic regression, random forest); published findings as a research paper.",
     ],
   },
 ];
@@ -317,6 +307,14 @@ export const education = {
   degree: "B.A. in Data Science & Economics",
   expected: "Expected May 2029",
   location: "Berkeley, CA",
+  coursework: [
+    "Data Structures (CS 61B)",
+    "Structure & Interpretation of Computer Programs (CS 61A)",
+    "Foundations of Data Science (Data C8)",
+    "Multivariable Calculus (Math 53)",
+    "Calculus I & II (Math 51, 52)",
+    "Intro to Economics (Econ 2)",
+  ],
 } as const;
 
 export const skillGroups = [
@@ -324,44 +322,51 @@ export const skillGroups = [
     label: "Languages",
     items: [
       "Python",
+      "Rust",
       "Java",
-      "C++",
-      "JavaScript",
+      "C/C++",
+      "SQL (SQLite, PostgreSQL)",
       "TypeScript",
-      "Go",
-      "HTML",
-      "CSS",
-      "SQL",
+      "JavaScript",
+      "HTML/CSS",
     ],
   },
   {
-    label: "Frameworks & Libraries",
+    label: "Developer Tools",
+    items: [
+      "Git",
+      "GitHub",
+      "Vercel",
+      "Jupyter Notebook",
+      "pytest",
+      "Docker",
+      "CI/CD",
+      "Postman",
+      "Vitest",
+    ],
+  },
+  {
+    label: "Libraries / Models",
+    items: [
+      "pandas",
+      "NumPy",
+      "Matplotlib",
+      "scikit-learn",
+      "PyTorch",
+      "Hugging Face",
+      "OpenAI/Anthropic APIs",
+    ],
+  },
+  {
+    label: "Frameworks",
     items: [
       "React",
       "Next.js",
       "FastAPI",
       "Firebase",
-      "pandas",
-      "NumPy",
-      "Matplotlib",
-      "scikit-learn",
-      "SQLite",
-      "REST APIs",
       "Tailwind CSS",
-    ],
-  },
-  {
-    label: "Tools",
-    items: [
-      "Git",
-      "GitHub",
-      "VS Code",
-      "pytest",
-      "Figma",
-      "Vercel",
-      "Jupyter Notebook",
-      "Excel",
-      "Google Sheets",
+      "Redis",
+      "WebSockets",
     ],
   },
 ] as const;
