@@ -6,6 +6,8 @@ export function Hero() {
       <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-24">
         <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
           {site.location}
+          <span className="mx-2 text-line">/</span>
+          {site.schoolLocation}
         </p>
         <h1 className="mt-4 max-w-3xl text-4xl font-medium tracking-tight sm:text-6xl">
           {site.name}

@@ -19,7 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `${site.name} · Data Science & Economics`,
   description:
-    "Portfolio of Advait Sharma, UC Berkeley B.A. student in Data Science & Economics. Systems, command-line tools, and full-stack projects.",
+    "Portfolio of Advait Sharma, UC Berkeley B.A. student in Data Science & Economics. AI/ML evaluation, quantitative tools, and full-stack projects.",
 };
 
 const themeScript = `(function(){try{var stored=localStorage.getItem("theme");var dark=stored==="dark"||(stored!=="light"&&window.matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.classList.toggle("dark",dark);}catch(e){}})();`;

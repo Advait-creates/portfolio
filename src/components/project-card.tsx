@@ -18,9 +18,13 @@ export function ProjectCard({ project }: { project: Project }) {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
         <div>
           <h3 className="text-2xl font-medium tracking-tight">{project.name}</h3>
+          {project.tagline ? (
+            <p className="mt-1 text-sm text-muted">{project.tagline}</p>
+          ) : null}
           <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
+            {project.dates}
+            <span className="mx-2 text-line">·</span>
             {project.categories.map((category) => categoryLabel[category]).join(" · ")}
-            {project.dates ? ` · ${project.dates}` : ""}
             {project.privateRepo ? " · Private repository" : ""}
           </p>
         </div>

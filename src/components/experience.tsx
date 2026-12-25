@@ -8,7 +8,7 @@ export function Experience() {
           Background
         </p>
         <h2 className="mt-2 text-3xl font-medium tracking-tight">
-          Experience & leadership
+          Experience
         </h2>
 
         <ol className="mt-10 divide-y divide-line border-y border-line">
