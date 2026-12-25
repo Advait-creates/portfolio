@@ -69,7 +69,7 @@ export const projects: Project[] = [
       "Vitest",
     ],
     links: [
-      { label: "GitHub", href: "https://github.com/Advait-creates/alpha-bench" },
+      { label: "GitHub", href: "https://github.com/Advait-creates/QuantLab" },
     ],
     highlights: [
       "Signals computed on bar t close fill at bar t+1 open, so the engine has no lookahead.",
