@@ -59,18 +59,20 @@ export const projects: Project[] = [
     id: "bear-swap",
     name: "bear-swap",
     summary:
-      "A small web app for swapping discussion or lab sections inside one class. Students post the section they have and the sections they would take. The app looks for two-person trades and three-person rotations, then keeps a set of those trades that does not use the same listing twice.",
+      "A small web app for swapping discussion or lab sections inside one class. Students post the section they have and the sections they would take. The app looks for two-person trades and three-person rotations, then keeps a set of those trades that does not use the same listing twice. It runs on Next.js and TypeScript, with PostgreSQL on Neon, deployed on Vercel.",
     categories: ["fullstack"],
     stack: [
       "Next.js",
       "React",
       "TypeScript",
-      "better-sqlite3",
+      "PostgreSQL",
+      "Neon",
       "Tailwind CSS",
       "Vitest",
       "Docker",
     ],
     links: [
+      { label: "Live site", href: "https://bear-swap.vercel.app" },
       { label: "GitHub", href: "https://github.com/Advait-creates/bear-swap" },
     ],
     highlights: [
@@ -82,10 +84,10 @@ export const projects: Project[] = [
     notes: [
       "Append-only swap_events log of proposals, confirms, declines, and commits. Triggers reject updates and deletes.",
       "Signed session cookie (HMAC-SHA256). No accounts and no paid APIs.",
-      "The commit is an UPDATE that matches only a proposed row, inside an immediate transaction, so two confirms cannot commit the same cycle twice.",
-      "The browser talks to Next.js route handlers, which read and write one SQLite file through better-sqlite3.",
+      "Confirm and decline lock the swap row with SELECT ... FOR UPDATE. The commit is an UPDATE that matches only a proposed row, so two confirms cannot commit the same cycle twice.",
+      "The browser talks to Next.js route handlers, which read and write PostgreSQL. On Vercel the database is Neon.",
       "Demo seed loads two fictional CS 61B discussion rooms (CEDAR2, ASPEN4).",
-      "CI uses Node.js 22 and runs lint, typecheck, tests, and the production build. A multi-stage Docker image is included. The README recommends one machine with a persistent disk because SQLite needs durable storage.",
+      "CI uses Node.js 22 and runs lint, typecheck, tests, and the production build. A multi-stage Docker image is included for a long-lived Node host that can reach Postgres.",
     ],
   },
   {
